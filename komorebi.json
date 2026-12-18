@@ -12,18 +12,19 @@
 
   "default_workspace_padding": 0,
   "default_container_padding": 0,
-  "resize_delta": 50,
+  "resize_delta": 75,
 
   "border": true,
-  "border_width": 2,
+  "border_width": 8,
   "border_offset": -1,
   "border_style": "Square",
   "border_colours": {
-    "single": "#4c7899",
-    "stack": "#4c7899",
+    "single": "#6aa3d4",
+    "stack": "#5fa37a",
     "monocle": "#900000",
     "floating": "#2e9ef4",
-    "unfocused": "#333333"
+    "unfocused": "#333333",
+    "unlocked": "#333333"
   },
 
   "stackbar": {
@@ -33,7 +34,7 @@
     "tabs": {
       "width": 300,
       "font_family": "Cascadia Mono",
-      "font_size": 13,
+      "font_size": 24,
       "background": "#222222",
       "focused_text": "#ffffff",
       "unfocused_text": "#888888"
