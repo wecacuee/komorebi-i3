@@ -1,0 +1,26 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.bar.json",
+  "monitor": 0,
+  "height": 26,
+  "font_family": "Cascadia Mono",
+  "font_size": 13,
+  "theme": { "palette": "Base16", "name": "Ashes", "accent": "Base0D" },
+  "left_widgets": [
+    {
+      "Komorebi": {
+        "workspaces": { "enable": true, "hide_empty_workspaces": true, "display": "Text" },
+        "layout": { "enable": true },
+        "workspace_layer": { "enable": true },
+        "focused_container": { "enable": true, "display": "IconAndText" }
+      }
+    }
+  ],
+  "right_widgets": [
+    { "Storage": { "enable": true, "label_prefix": "Text", "data_refresh_interval": 30 } },
+    { "Network": { "enable": true, "show_activity": false, "show_total_activity": false, "show_default_interface": true, "label_prefix": "Text", "data_refresh_interval": 30 } },
+    { "Battery": { "enable": true, "label_prefix": "Text", "data_refresh_interval": 1 } },
+    { "Cpu": { "enable": true, "label_prefix": "Text", "data_refresh_interval": 30 } },
+    { "Date": { "enable": true, "format": { "Custom": "%b/%d %H:%M" }, "label_prefix": "None" } },
+    { "Systray": { "enable": true } }
+  ]
+}

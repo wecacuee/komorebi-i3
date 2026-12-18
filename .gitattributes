@@ -1,0 +1,7 @@
+# Windows scripts keep CRLF line endings; latex-input.ahk also keeps its UTF-8 BOM.
+*.ps1  text eol=crlf
+*.ahk  text eol=crlf
+*.json text eol=lf
+*.py   text eol=lf
+*.md   text eol=lf
+*.mim  text eol=lf

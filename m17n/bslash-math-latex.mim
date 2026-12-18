@@ -1,0 +1,372 @@
+;; math-latex.mim -- Mathematics input method using LaTeX command names
+;; Copyright (C) 2012 Urs Holzer <urs@andonyar.com>
+;; Copyright (C) 2012 Vishvas Vasuki <vishvas.vasuki@gmail.com>
+
+;; This file is part of the m17n contrib; a sub-part of the m17n
+;; library.
+
+;; The m17n library is free software; you can redistribute it and/or
+;; modify it under the terms of the GNU Lesser General Public License
+;; as published by the Free Software Foundation; either version 2.1 of
+;; the License, or (at your option) any later version.
+
+;; The m17n library is distributed in the hope that it will be useful,
+;; but WITHOUT ANY WARRANTY; without even the implied warranty of
+;; MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+;; Lesser General Public License for more details.
+
+;; You should have received a copy of the GNU Lesser General Public
+;; License along with the m17n library; if not, write to the Free
+;; Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+;; Boston, MA 02110-1301, USA.
+
+;; This code is based on StateMath.mim included in methods.tar.gz
+;; which is distributed at:
+;;   <http://www.andonyar.com/rec/2008-03/mathinput/> 
+;; Urs Holzer wrote StateMath.mim, and Vishvas Vasuki
+;; modified it and wrote this file.
+
+(input-method t bslash-math-latex)
+
+(description "Mathematics input method using LaTeX command names.")
+
+(title "Math: latex")
+
+(map
+  (math
+    ("\\int"         "∫")       ; integral
+    ("\\Int"         "∫")       ; integral
+    ("\\sum"         "∑")       ; n-ary Sum
+    ("\\prod"        "∏")
+    ("\\check"       "✓")
+    ("\\bcheck"      "✔")
+    ("\\bbcheck"     "☑")
+    ("\\bbox"        "☐")
+    ("\\bbcross"     "☒")
+
+
+    ("\\dsum"        "⊕")       ; direct Sum
+    ("\\oplus"       "⊕")
+    ("\\Dsum"        "⨁")       ; n-ary direct Sum
+    ("\\Oplus"       "⨁")       ; n-ary direct Sum
+    ("\\ominus"      "⊖")
+    ("\\otimes"      "⊗")
+    ("\\odiv"        "⊘")
+    ("\\odot"        "⊙")
+    ("\\exp"         "ℯ")       ; Equals script e; TODO: Correct?
+    ("\\setN"        "ℕ")
+    ("\\setZ"        "ℤ")
+    ("\\setQ"        "ℚ")
+    ("\\setR"        "ℝ")
+    ("\\setC"        "ℂ")
+    ("\\cross"       "×")
+    ("\\times"       "×")
+    ("\\infty"       "∞")
+    ("\\infinity"    "∞")
+    ("\\circ"        "∘") ; This is 0x2218, not 0x00b0
+    ("\\compl"       "∁") ; This is 0x2201, not c or C
+    ("\\partial"     "∂")
+    ("\\laplace"     "∆")
+    ("\\nabla"       "∇")
+    ("\\qed"         "∎")
+    ("\\ell"         "ℓ") ; This is not the mathematical script l
+    ("\\powerset"    "𝒫") ; This is script P
+    ("\\dagger"      "†")
+    ("\\bar"         "¯") ; This is U+00AF. What about U+203E?
+    ("\\curltop"     "⏞") ; Top curly bracket
+    ("\\curlbottom"  "⏟") ; Bottom curly bracket
+
+    ("\\division"    "÷")
+    ("\\plusminus"   "±")
+    ("\\minusplus"   "∓")
+
+    ("\\cdot"        "·")
+    ("\\cdots"       "⋯")
+    ("\\ldots"       "…")
+    ("\\vdots"       "⋮")
+    ("\\/dots"       "⋰")
+    ("\\\\dots"       "⋱")
+
+    ("\\="           "=")
+    ("\\equals"      "=")
+    ("\\definedas"   "≔")
+    ("\\:="          "≔")
+    ("\\=:"          "≕")
+    ("\\neq"         "≠")
+    ("\\not="        "≠")
+    ("\\le"          "≤")
+    ("\\ge"          "≥")
+    ("\\<<"          "≪")
+    ("\\>>"          "≫")
+    ("\\ident"       "≡")
+    ("\\apeq"        "≅")
+    ("\\almeq"       "≈")
+    ("\\approx"       "≈")
+    ("\\isom"        "≅") ; Or should it be ≈ ?
+    ("\\prec"       "≺")
+    ("\\preceq"       "≼")
+    ("\\succ"       "≻")
+    ("\\succeq"       "≽")
+    ("\\propto"       "∝")
+
+
+
+
+
+    ("\\in"          "∈")
+    ("\\notin"       "∉")
+    ("\\has"         "∋")
+    ("\\cup"         "∪")
+    ("\\union"         "∪")
+    ("\\Cup"         "⋃") ; n-ary union
+    ("\\Union"         "⋃") ; n-ary union
+    ("\\cap"         "∩")
+    ("\\inters"         "∩")
+    ("\\Inters"         "⋂") ; n-ary intersection
+    ("\\setminus"    "∖")
+    ("\\subset"      "⊂")
+    ("\\supset"      "⊃")
+    ("\\superset"    "⊃")
+    ("\\subseteq"      "⊆")
+    ("\\supseteq"      "⊇")
+
+
+
+    ("\\strictsubset"     "⊊")  ; \\
+    ("\\strictsupset"     "⊋")  ;  } seem to be too long
+    ("\\strictsuperset"   "⊋")  ; /
+    ("\\ssubset"     "⊊")
+    ("\\ssupset"     "⊋")
+    ("\\empty"       "∅")
+    ("\\divides"     "∣")
+    ("\\suchthat"    "∣")
+    ("\\|"    "∣")
+    ("\\||"    "⊦")
+    ("\\perp"   "⊥")
+
+    ("\\forall"      "∀")
+    ("\\exists"      "∃")
+
+    ("\\and"         "∧")
+    ("\\And"         "⋀") ; n-ary logical and
+    ("\\or"          "∨")
+    ("\\Or"          "⋁") ; n-ary logical or
+    ("\\not"         "¬") ; Crashes with the combining overly slash?
+    ("\\entails"          "⊨")
+    ("\\implies"       "⇒")
+
+    ("\\modulo"      "∕") ; Division slash, the right one?
+    ("\\dslash"      "∕") ; Division slash
+    ("\\fslash"      "⁄") ; Fraction slash, for composing arbitrary fractions
+
+    ("\\prime"       "′") ; not a combining mark. Should be used with msup in MathML
+    ("\\dprime"      "″") ; not a combining mark. Should be used with msup in MathML
+    ("\\tprime"      "‴") ; not a combining mark. Should be used with msup in MathML
+;; Latin alphabet
+    ("\\la" "a") ("\\lA" "A") 
+    ("\\lb" "b") ("\\lB" "B") 
+    ("\\lc" "c") ("\\lC" "C") 
+    ("\\ld" "d") ("\\lD" "D") 
+    ("\\le" "e") ("\\lE" "E") 
+    ("\\lf" "f") ("\\lF" "F") 
+    ("\\lg" "g") ("\\lG" "G") 
+    ("\\lh" "h") ("\\lH" "H") 
+    ("\\li" "i") ("\\lI" "I") 
+    ("\\lj" "j") ("\\lJ" "J") 
+    ("\\lk" "k") ("\\lK" "K") 
+    ("\\ll" "l") ("\\lL" "L")  
+    ("\\lm" "m") ("\\lM" "M") 
+    ("\\ln" "n") ("\\lN" "N") 
+    ("\\lo" "o") ("\\lO" "O") 
+    ("\\lp" "p") ("\\lP" "P") 
+    ("\\lq" "q") ("\\lQ" "Q") 
+    ("\\lr" "r") ("\\lR" "R") 
+    ("\\ls" "s") ("\\lS" "S") 
+    ("\\lt" "t") ("\\lT" "T") 
+    ("\\lu" "u") ("\\lU" "U") 
+    ("\\lv" "v") ("\\lV" "V") 
+    ("\\lw" "w") ("\\lW" "W") 
+    ("\\lx" "x") ("\\lX" "X") 
+    ("\\ly" "y") ("\\lY" "Y") 
+    ("\\lz" "z") ("\\lZ" "Z") 
+;; Access to mathematical distinct alphabets (generated by MathAlphanum.pl)
+    ("\\bfA" "𝐀") ("\\iA" "𝐴") ("\\sA" "𝒜") ("\\fA" "𝔄") ("\\bbA" "𝔸") ("^A" "ᴬ")
+    ("\\bfB" "𝐁") ("\\iB" "𝐵") ("\\sB" "ℬ") ("\\fB" "𝔅") ("\\bbB" "𝔹") ("^B" "ᴮ") 
+    ("\\bfC" "𝐂") ("\\iC" "𝐶") ("\\sC" "𝒞") ("\\fC" "ℭ") ("\\bbC" "ℂ") ("^C" "C") 
+    ("\\bfD" "𝐃") ("\\iD" "𝐷") ("\\sD" "𝒟") ("\\fD" "𝔇") ("\\bbD" "𝔻") ("^D" "ᴰ") 
+    ("\\bfE" "𝐄") ("\\iE" "𝐸") ("\\sE" "ℰ") ("\\fE" "𝔈") ("\\bbE" "𝔼") ("^E" "ᴱ") 
+    ("\\bfF" "𝐅") ("\\iF" "𝐹") ("\\sF" "ℱ") ("\\fF" "𝔉") ("\\bbF" "𝔽") ("^F" "F") 
+    ("\\bfG" "𝐆") ("\\iG" "𝐺") ("\\sG" "𝒢") ("\\fG" "𝔊") ("\\bbG" "𝔾") ("^G" "ᴳ") 
+    ("\\bfH" "𝐇") ("\\iH" "𝐻") ("\\sH" "ℋ") ("\\fH" "ℌ") ("\\bbH" "ℍ") ("^H" "ᴴ") 
+    ("\\bfI" "𝐈") ("\\iI" "𝐼") ("\\sI" "ℐ") ("\\fI" "ℑ") ("\\bbI" "𝕀") ("^I" "ᴵ") 
+    ("\\bfJ" "𝐉") ("\\iJ" "𝐽") ("\\sJ" "𝒥") ("\\fJ" "𝔍") ("\\bbJ" "𝕁") ("^J" "ᴶ") 
+    ("\\bfK" "𝐊") ("\\iK" "𝐾") ("\\sK" "𝒦") ("\\fK" "𝔎") ("\\bbK" "𝕂") ("^K" "ᴷ") 
+    ("\\bfL" "𝐋") ("\\iL" "𝐿") ("\\sL" "ℒ") ("\\fL" "𝔏") ("\\bbL" "𝕃") ("^L" "ᴸ") 
+    ("\\bfM" "𝐌") ("\\iM" "𝑀") ("\\sM" "ℳ") ("\\fM" "𝔐") ("\\bbM" "𝕄") ("^M" "ᴹ") 
+    ("\\bfN" "𝐍") ("\\iN" "𝑁") ("\\sN" "𝒩") ("\\fN" "𝔑") ("\\bbN" "ℕ") ("^N" "ᴺ") 
+    ("\\bfO" "𝐎") ("\\iO" "𝑂") ("\\sO" "𝒪") ("\\fO" "𝔒") ("\\bbO" "𝕆") ("^O" "ᴼ") 
+    ("\\bfP" "𝐏") ("\\iP" "𝑃") ("\\sP" "𝒫") ("\\fP" "𝔓") ("\\bbP" "ℙ") ("^P" "ᴾ") 
+    ("\\bfQ" "𝐐") ("\\iQ" "𝑄") ("\\sQ" "𝒬") ("\\fQ" "𝔔") ("\\bbQ" "ℚ") ("^Q" "Q") 
+    ("\\bfR" "𝐑") ("\\iR" "𝑅") ("\\sR" "ℛ") ("\\fR" "ℜ") ("\\bbR" "ℝ") ("^R" "ᴿ") 
+    ("\\bfS" "𝐒") ("\\iS" "𝑆") ("\\sS" "𝒮") ("\\fS" "𝔖") ("\\bbS" "𝕊") ("^S" "S") 
+    ("\\bfT" "𝐓") ("\\iT" "𝑇") ("\\sT" "𝒯") ("\\fT" "𝔗") ("\\bbT" "𝕋") ("^T" "ᵀ") 
+    ("\\bfU" "𝐔") ("\\iU" "𝑈") ("\\sU" "𝒰") ("\\fU" "𝔘") ("\\bbU" "𝕌") ("^U" "ᵁ") 
+    ("\\bfV" "𝐕") ("\\iV" "𝑉") ("\\sV" "𝒱") ("\\fV" "𝔙") ("\\bbV" "𝕍") ("^V" "ⱽ") 
+    ("\\bfW" "𝐖") ("\\iW" "𝑊") ("\\sW" "𝒲") ("\\fW" "𝔚") ("\\bbW" "𝕎") ("^W" "ᵂ") 
+    ("\\bfX" "𝐗") ("\\iX" "𝑋") ("\\sX" "𝒳") ("\\fX" "𝔛") ("\\bbX" "𝕏") ("^X" "X") 
+    ("\\bfY" "𝐘") ("\\iY" "𝑌") ("\\sY" "𝒴") ("\\fY" "𝔜") ("\\bbY" "𝕐") ("^Y" "Y") 
+    ("\\bfZ" "𝐙") ("\\iZ" "𝑍") ("\\sZ" "𝒵") ("\\fZ" "ℨ") ("\\bbZ" "ℤ") ("^Z" "Z") 
+    ("\\bfa" "𝐚") ("\\ia" "𝑎") ("\\sa" "𝒶") ("\\fa" "𝔞") ("\\bba" "𝕒") ("^a" "ᵃ") 
+    ("\\bfb" "𝐛") ("\\ib" "𝑏") ("\\sb" "𝒷") ("\\fb" "𝔟") ("\\bbb" "𝕓") ("^b" "ᵇ") 
+    ("\\bfc" "𝐜") ("\\ic" "𝑐") ("\\sc" "𝒸") ("\\fc" "𝔠") ("\\bbc" "𝕔") ("^c" "ᶜ") 
+    ("\\bfd" "𝐝") ("\\id" "𝑑") ("\\sd" "𝒹") ("\\fd" "𝔡") ("\\bbd" "𝕕") ("^d" "ᵈ") 
+    ("\\bfe" "𝐞") ("\\ie" "𝑒") ("\\se" "ℯ") ("\\fe" "𝔢") ("\\bbe" "𝕖") ("^e" "ᵉ") 
+    ("\\bff" "𝐟") ("\\if" "𝑓") ("\\sf" "𝒻") ("\\ff" "𝔣") ("\\bbf" "𝕗") ("^f" "ᶠ") 
+    ("\\bfg" "𝐠") ("\\ig" "𝑔") ("\\sg" "ℊ") ("\\fg" "𝔤") ("\\bbg" "𝕘") ("^g" "ᵍ") 
+    ("\\bfh" "𝐡") ("\\ih" "ℎ") ("\\sh" "𝒽") ("\\fh" "𝔥") ("\\bbh" "𝕙") ("^h" "ʰ") 
+    ("\\bfi" "𝐢") ("\\ii" "𝑖") ("\\si" "𝒾") ("\\fi" "𝔦") ("\\bbi" "𝕚") ("^i" "ⁱ") 
+    ("\\bfj" "𝐣") ("\\ij" "𝑗") ("\\sj" "𝒿") ("\\fj" "𝔧") ("\\bbj" "𝕛") ("^j" "ʲ") 
+    ("\\bfk" "𝐤") ("\\ik" "𝑘") ("\\sk" "𝓀") ("\\fk" "𝔨") ("\\bbk" "𝕜") ("^k" "ᵏ") 
+    ("\\bfl" "𝐥") ("\\il" "𝑙") ("\\sl" "𝓁") ("\\fl" "𝔩") ("\\bbl" "𝕝") ("^l" "ˡ") 
+    ("\\bfm" "𝐦") ("\\im" "𝑚") ("\\sm" "𝓂") ("\\fm" "𝔪") ("\\bbm" "𝕞") ("^m" "ᵐ") 
+    ("\\bfn" "𝐧") ("\\in" "𝑛") ("\\sn" "𝓃") ("\\fn" "𝔫") ("\\bbn" "𝕟") ("^n" "ⁿ") 
+    ("\\bfo" "𝐨") ("\\io" "𝑜") ("\\so" "ℴ") ("\\fo" "𝔬") ("\\bbo" "𝕠") ("^o" "ᵒ") 
+    ("\\bfp" "𝐩") ("\\ip" "𝑝") ("\\sp" "𝓅") ("\\fp" "𝔭") ("\\bbp" "𝕡") ("^p" "ᵖ") 
+    ("\\bfq" "𝐪") ("\\iq" "𝑞") ("\\sq" "𝓆") ("\\fq" "𝔮") ("\\bbq" "𝕢") ("^q" "Q") 
+    ("\\bfr" "𝐫") ("\\ir" "𝑟") ("\\sr" "𝓇") ("\\fr" "𝔯") ("\\bbr" "𝕣") ("^r" "ʳ") 
+    ("\\bfs" "𝐬") ("\\is" "𝑠") ("\\ss" "𝓈") ("\\fs" "𝔰") ("\\bbs" "𝕤") ("^s" "ˢ") 
+    ("\\bft" "𝐭") ("\\it" "𝑡") ("\\st" "𝓉") ("\\ft" "𝔱") ("\\bbt" "𝕥") ("^t" "ᵗ") 
+    ("\\bfu" "𝐮") ("\\iu" "𝑢") ("\\su" "𝓊") ("\\fu" "𝔲") ("\\bbu" "𝕦") ("^u" "ᵘ") 
+    ("\\bfv" "𝐯") ("\\iv" "𝑣") ("\\sv" "𝓋") ("\\fv" "𝔳") ("\\bbv" "𝕧") ("^v" "ᵛ") 
+    ("\\bfw" "𝐰") ("\\iw" "𝑤") ("\\sw" "𝓌") ("\\fw" "𝔴") ("\\bbw" "𝕨") ("^w" "ʷ") 
+    ("\\bfx" "𝐱") ("\\ix" "𝑥") ("\\sx" "𝓍") ("\\fx" "𝔵") ("\\bbx" "𝕩") ("^x" "ˣ") 
+    ("\\bfy" "𝐲") ("\\iy" "𝑦") ("\\sy" "𝓎") ("\\fy" "𝔶") ("\\bby" "𝕪") ("^y" "ʸ") 
+    ("\\bfz" "𝐳") ("\\iz" "𝑧") ("\\sz" "𝓏") ("\\fz" "𝔷") ("\\bbz" "𝕫") ("^z" "ᶻ") 
+    ("\\b0" "𝟎") ("\\d0" "𝟘")  ("_0"  "₀")  ("^0"  "⁰")
+    ("\\b1" "𝟏") ("\\d1" "𝟙")  ("_1"  "₁")  ("^1"  "ⁱ")
+    ("\\b2" "𝟐") ("\\d2" "𝟚")  ("_2"  "₂")  ("^2"  "²")
+    ("\\b3" "𝟑") ("\\d3" "𝟛")  ("_3"  "₃")  ("^3"  "³")
+    ("\\b4" "𝟒") ("\\d4" "𝟜")  ("_4"  "₄")  ("^4"  "⁴")
+    ("\\b5" "𝟓") ("\\d5" "𝟝")  ("_5"  "₅")  ("^5"  "⁵")
+    ("\\b6" "𝟔") ("\\d6" "𝟞")  ("_6"  "₆")  ("^6"  "⁶")
+    ("\\b7" "𝟕") ("\\d7" "𝟟")  ("_7"  "₇")  ("^7"  "⁷")
+    ("\\b8" "𝟖") ("\\d8" "𝟠")  ("_8"  "₈")  ("^8"  "⁸")
+    ("\\b9" "𝟗") ("\\d9" "𝟡")  ("_9"  "₉")  ("^9"  "⁹")
+;; Greek alphabet
+;;  Remark: The big greek letters that look like big ASCII letters are in effect encoded as
+;;  greek letters, not as ASCII as is done in LaTeX. Example: Α (0x0391) is not A (0x0041).
+;;  Remark: For the constant pi use the small greek letter pi
+    ("\\Alpha"    "Α")   ("\\alpha"    "α")
+    ("\\Beta"     "Β")   ("\\beta"     "β")
+    ("\\Gamma"    "Γ")   ("\\gamma"    "γ")
+    ("\\Delta"    "Δ")   ("\\delta"    "δ")
+    ("\\Epsilon"  "Ε")   ("\\epsilon"  "ε")
+    ("\\Zeta"     "Ζ")   ("\\zeta"     "ζ")
+    ("\\Eta"      "Η")   ("\\eta"      "η")
+    ("\\Theta"    "Θ")   ("\\theta"    "θ")
+    ("\\Iota"     "Ι")   ("\\iota"     "ι")
+    ("\\Kappa"    "Κ")   ("\\kappa"    "κ")
+    ("\\Lamda"    "Λ")   ("\\lamda"    "λ")
+    ("\\Lambda"   "Λ")   ("\\lambda"   "λ") ; the same als lamda
+    ("\\Mu"       "Μ")   ("\\mu"       "μ")
+    ("\\Nu"       "Ν")   ("\\nu"       "ν")
+    ("\\Xi"       "Ξ")   ("\\xi"       "ξ")
+    ("\\Omicron"  "Ο")   ("\\omicron"  "ο")
+    ("\\Pi"       "Π")   ("\\pi"       "π")
+    ("\\Rho"      "Ρ")   ("\\rho"      "ρ")
+    ("\\Sigma"    "Σ")   ("\\sigma"    "σ")
+    ("\\Tau"      "Τ")   ("\\tau"      "τ")
+    ("\\Upsilon"  "Υ")   ("\\upsilon"  "υ")
+    ("\\Phi"      "Φ")   ("\\phi"      "φ")
+    ("\\Chi"      "Χ")   ("\\chi"      "χ")
+    ("\\Psi"      "Ψ")   ("\\psi"      "ψ")
+    ("\\Omega"    "Ω")   ("\\omega"    "ω")
+; g* shortcuts for greek alphabets.
+    ("\\ga"    "α")
+    ("\\gb"     "β")
+    ("\\gG"    "Γ")   ("\\gg"    "γ")
+    ("\\gD"    "Δ")   ("\\gd"    "δ")
+    ("\\eps"  "ε")
+    ("\\gz"     "ζ")
+    ("\\gTh"    "Θ")   ("\\gth"    "θ")
+    ("\\gi"     "ι")
+    ("\\gk"    "κ")
+    ("\\gL"    "Λ")   ("\\gl"    "λ")
+    ("\\gm"       "μ")
+    ("\\gX"       "Ξ")   ("\\gx"       "ξ")
+    ("\\gR"      "Ρ")   ("\\gr"      "ρ")
+    ("\\gS"    "Σ")   ("\\gs"    "σ")
+    ("\\gt"      "τ")
+    ("\\gO"    "Ω")   ("\\go"    "ω")
+;;  additional Subscripts and Superscripts
+    ("_+"  0x208A)  ("^+"  0x207A) 
+    ("_-"  0x208B)  ("^-"  0x207B) 
+    ("_="  0x208C)  ("^="  0x207C) 
+    ("_("  0x208D)  ("^("  0x207D)               
+    ("_)"  0x208E)  ("^)"  0x207E)               
+    ("_a" "ₐ")
+    ("_b" "b")
+    ("_c" "c")
+    ("_d" "ₔ")
+    ("_e" "ₑ")
+    ("_f" "f")
+    ("_g" "g")
+    ("_h" "ₕ")
+    ("_i" "ᵢ")
+    ("_j" "ⱼ")
+    ("_k" "ₖ")
+    ("_l" "ₗ")
+    ("_m" "ₘ")
+    ("_n" "ₙ")
+    ("_o" "ₒ")
+    ("_p" "ₚ")
+    ("_q" "q")
+    ("_r" "ᵣ")
+    ("_s" "ₛ")
+    ("_t" "ₜ")
+    ("_u" "ᵤ")
+    ("_v" "ᵥ")
+    ("_w" "w")
+    ("_x" "ₓ")
+    ("_y" "y")
+    ("_z" "z")
+;; Accents
+;;  Those are combining Unicode characters.
+    ("\\vector"     0x20d7)
+    ("\\hat"        0x0302)
+    ("\\unhat"      0x030c) ; Is this the right one???
+    ("\\tilde"      0x0303)
+    ("\\circ"       0x030A)
+    ("\\ring"       0x030A)
+    ("\\bar"        0x0305) ; This is not the macron combining mark
+    ("\\dot"        0x0307) ; = derivative
+    ("\\ddot"  0x0308) ; = double derivative
+    ("\\prime"      0x0315) ; ??? Perhaps one must use
+                          ; 2032, 2033 and 2034. They are not
+                          ; combining marks.
+    ("\\combiningnot" 0x0338) ; Puts a slash over the sign before
+;; Arrows
+; - preceeds s* codes to avoid conflict with letters like 𝓊.
+    ("\\-sl"       "→")
+    ("\\to"       "→")
+    ("\\-sh"       "←")
+    ("\\gets"       "←")
+    ("\\from"       "←")
+    ("\\-sk"         "↑")
+    ("\\-sj"         "↓")
+    ("\\-sd"         "↔")
+    ("\\-sD"         "↕")
+    ("\\dl"       "⇒")
+    ("\\dh"       "⇐")
+    ("\\dd"       "⇔")
+    ("\\barl"     "↦")
+    ("\\mapsto"   "↦")
+  )
+)
+
+(state
+  (init
+    (math)
+  )
+)
+    

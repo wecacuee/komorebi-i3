@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/LGUG2Z/komorebi/v0.1.41/schema.json",
+  "app_specific_configuration_path": "$Env:USERPROFILE/applications.json",
+  "bar_configurations": ["$Env:USERPROFILE/komorebi.bar.json"],
+
+  "window_hiding_behaviour": "Cloak",
+  "cross_boundary_behaviour": "Monitor",
+  "cross_monitor_move_behaviour": "Insert",
+  "mouse_follows_focus": false,
+
+  "window_container_behaviour": "Append",
+
+  "default_workspace_padding": 0,
+  "default_container_padding": 0,
+  "resize_delta": 50,
+
+  "border": true,
+  "border_width": 2,
+  "border_offset": -1,
+  "border_style": "Square",
+  "border_colours": {
+    "single": "#4c7899",
+    "stack": "#4c7899",
+    "monocle": "#900000",
+    "floating": "#2e9ef4",
+    "unfocused": "#333333"
+  },
+
+  "stackbar": {
+    "mode": "OnStack",
+    "label": "Title",
+    "height": 24,
+    "tabs": {
+      "width": 300,
+      "font_family": "Cascadia Mono",
+      "font_size": 13,
+      "background": "#222222",
+      "focused_text": "#ffffff",
+      "unfocused_text": "#888888"
+    }
+  },
+
+  "floating_applications": [
+    { "kind": "Title", "id": "^Figure \\d+$", "matching_strategy": "Regex" },
+    [
+      { "kind": "Exe", "id": "Zoom.exe", "matching_strategy": "Equals" },
+      { "kind": "Title", "id": "annotate_toolbar", "matching_strategy": "Contains" }
+    ]
+  ],
+
+  "monitors": [
+    {
+      "workspaces": [
+        { "name": "1",  "layout": "BSP" },
+        { "name": "2",  "layout": "BSP" },
+        { "name": "3",  "layout": "BSP" },
+        { "name": "4",  "layout": "BSP" },
+        { "name": "5",  "layout": "BSP" },
+        { "name": "6",  "layout": "BSP" },
+        { "name": "7",  "layout": "BSP" },
+        { "name": "8",  "layout": "BSP" },
+        { "name": "9",  "layout": "BSP" },
+        { "name": "10", "layout": "BSP" }
+      ]
+    }
+  ]
+}
