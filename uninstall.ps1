@@ -1,8 +1,9 @@
 # uninstall.ps1 -- undo install.ps1. Run from the repo folder:
 #   powershell -ExecutionPolicy Bypass -File .\uninstall.ps1
 #
-# Stops komorebi and the scripts, removes the login shortcuts and %USERPROFILE%\komorebi-i3,
-# and puts back the komorebi.json / komorebi.bar.json you had before (or removes them).
+# Stops komorebi and the scripts, removes the Start menu and login shortcuts and
+# %USERPROFILE%\komorebi-i3, puts back the komorebi.json / komorebi.bar.json you had before
+# (or removes them), and puts back your screensaver settings. Sign-in after sleep stays on.
 # Also removes i3 shortcuts left in PowerToys Keyboard Manager by the earlier version.
 #
 # Options: -KeepConfig        leave komorebi.json, komorebi.bar.json and applications.json alone
@@ -12,6 +13,7 @@ param([switch]$KeepConfig, [switch]$RemoveDependencies)
 $ErrorActionPreference = 'Stop'
 $scriptDir = Join-Path $Env:USERPROFILE 'komorebi-i3'
 $startup   = [Environment]::GetFolderPath('Startup')
+$programs  = [Environment]::GetFolderPath('Programs')
 $stamp     = Get-Date -Format 'yyyyMMdd-HHmmss'
 $utf8      = New-Object System.Text.UTF8Encoding $false
 
@@ -24,11 +26,30 @@ if (Get-Command komorebic.exe -ErrorAction SilentlyContinue) {
 }
 
 # ---------------------------------------------------------------- shortcuts and scripts
-Get-ChildItem $startup -Filter 'komorebi-i3 *.lnk' -ErrorAction SilentlyContinue |
-    ForEach-Object { Remove-Item $_.FullName; Write-Host "removed $($_.Name)" }
+Get-ChildItem $startup, $programs -Filter 'komorebi-i3*.lnk' -ErrorAction SilentlyContinue |
+    ForEach-Object { Remove-Item $_.FullName; Write-Host "removed $($_.FullName)" }
 $old = Join-Path $startup 'komorebi.lnk'                                      # PowerToys version
 if ((Test-Path $old) -and ((New-Object -ComObject WScript.Shell).CreateShortcut($old).Arguments -like '*i3.cmd*')) {
     Remove-Item $old; Write-Host 'removed komorebi.lnk'
+}
+# screensaver settings saved by install.ps1
+$bak = Join-Path $scriptDir 'screensaver.bak.json'
+if (Test-Path $bak) {
+    try {
+        $b = Get-Content $bak -Raw | ConvertFrom-Json
+        $desk = 'HKCU:\Control Panel\Desktop'
+        if ($b.'SCRNSAVE.EXE') { Set-ItemProperty $desk 'SCRNSAVE.EXE' $b.'SCRNSAVE.EXE' }
+        else { Remove-ItemProperty $desk 'SCRNSAVE.EXE' -ErrorAction SilentlyContinue }
+        Add-Type -Namespace Win32 -Name Spi -MemberDefinition `
+            '[DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint u, System.IntPtr p, uint f);'
+        $timeout = if ($b.ScreenSaveTimeOut) { [uint32]$b.ScreenSaveTimeOut } else { 900 }
+        $active  = if ($null -ne $b.ScreenSaveActive)    { [uint32]$b.ScreenSaveActive }    else { 1 }
+        $secure  = if ($null -ne $b.ScreenSaverIsSecure) { [uint32]$b.ScreenSaverIsSecure } else { 0 }
+        $null = [Win32.Spi]::SystemParametersInfo(0x000F, $timeout, [IntPtr]::Zero, 3)
+        $null = [Win32.Spi]::SystemParametersInfo(0x0011, $active,  [IntPtr]::Zero, 3)
+        $null = [Win32.Spi]::SystemParametersInfo(0x0077, $secure,  [IntPtr]::Zero, 3)
+        Write-Host 'restored screensaver settings'
+    } catch { Write-Warning "could not restore screensaver settings: $_" }
 }
 if (Test-Path $scriptDir) { Remove-Item $scriptDir -Recurse -Force; Write-Host "removed $scriptDir" }
 Remove-Item (Join-Path $Env:TEMP 'komorebi-i3') -Recurse -Force -ErrorAction SilentlyContinue

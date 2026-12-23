@@ -16,16 +16,19 @@
     }
   ],
   "right_widgets": [
-    { "Storage": { "enable": true, "label_prefix": "Text",
+    { "Storage": { "enable": true, "label_prefix": "Icon",
         "data_refresh_interval": 60 } },
     { "Network": { "enable": true,
         "show_activity": false, "show_total_activity": false,
-        "show_default_interface": true, "label_prefix": "Text",
+        "show_default_interface": true, "label_prefix": "Icon",
         "data_refresh_interval": 60 } },
     { "Battery": { "enable": true,
-        "label_prefix": "Text", "data_refresh_interval": 60 } },
+        "label_prefix": "Icon",
+        "hide_on_full_charge": true,
+        "auto_select_under": 75,
+        "data_refresh_interval": 60 } },
     { "Cpu": {
-        "enable": false, "label_prefix": "Text", "data_refresh_interval": 60 }
+        "enable": false, "label_prefix": "Icon", "data_refresh_interval": 60 }
         },
     { "Date": { "enable": true, "format": { "Custom": "%b/%d %H:%M" }, "label_prefix": "None",
     "data_refresh_interval": 30 } },

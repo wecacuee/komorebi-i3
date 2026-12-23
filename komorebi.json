@@ -34,7 +34,7 @@
     "tabs": {
       "width": 300,
       "font_family": "Cascadia Mono",
-      "font_size": 24,
+      "font_size": 16,
       "background": "#222222",
       "focused_text": "#ffffff",
       "unfocused_text": "#888888"
@@ -52,7 +52,8 @@
   "monitors": [
     {
       "workspaces": [
-        { "name": "1",  "layout": "BSP" },
+        { "name": "1",  "layout": "BSP",
+            "layout_options": { "column_ratios": [0.35, 0.65]}},
         { "name": "2",  "layout": "BSP" },
         { "name": "3",  "layout": "BSP" },
         { "name": "4",  "layout": "BSP" },

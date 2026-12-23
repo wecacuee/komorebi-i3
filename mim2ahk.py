@@ -97,7 +97,7 @@ TEMPLATE = r'''; latex-input.ahk -- @TITLE@ for Windows (AutoHotkey v2)
 ;   Win+i, then  t      LaTeX math input on  (\alpha -> α, x^2 -> x², \to -> →)
 ;                h      Hindi keyboard (Windows "Hindi Traditional"; add it in Settings > Language)
 ;                Esc / Enter   back to English, math input off
-; Started at login by install.ps1, alongside komorebi.ahk.
+; Started by komorebi.ahk (the "komorebi-i3" shortcut), which also stops it on exit.
 
 #Requires AutoHotkey v2.0
 #SingleInstance Force
